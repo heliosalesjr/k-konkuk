@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { PAGES, TOPICS, TOTAL_SECTIONS, UNITS, pagesOfUnit, stageLabel } from '../course'
+import { FEATURED, PAGES, TOPICS, TOTAL_SECTIONS, UNITS, pageOf, pagesOfUnit, stageLabel, unitOf } from '../course'
 import { Speak } from '../components/ui'
 
 /* The course map. Two ways in, because there are two ways you look for something:
@@ -102,6 +102,59 @@ function TopicRow({ topic }) {
   )
 }
 
+/* The newest class, pinned above the map. Everything below this card is an archive;
+   this one is the lesson you are actually revising this week.                       */
+function FeaturedCard() {
+  const page = pageOf(FEATURED.page)
+  const unit = unitOf(FEATURED.page)
+  const sections = page.sections.filter((s) => !['start', 'top'].includes(s.id))
+  return (
+    <a
+      href={page.href}
+      className="group block overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-fuchsia-400 via-violet-400 to-sky-400 p-[3px] shadow-xl transition hover:scale-[1.005]"
+    >
+      <div className="rounded-[2.4rem] bg-white/95 p-5 sm:p-7">
+        <div className="flex flex-wrap items-center gap-3">
+          <span className="rounded-full bg-fuchsia-600 px-3 py-1 text-xs font-black uppercase tracking-widest text-white">⭐ 새 수업 · new</span>
+          <span className="text-xs font-extrabold uppercase tracking-widest text-slate-400">{FEATURED.kicker}</span>
+        </div>
+        <h2 className="mt-3 font-kr text-5xl leading-tight text-slate-900 sm:text-6xl">
+          {page.icon} {page.kr}
+        </h2>
+        <p className="text-lg font-extrabold text-slate-700 sm:text-xl">{page.en}</p>
+        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-700 sm:text-base">{FEATURED.blurb}</p>
+
+        <div className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+          {FEATURED.highlights.map((h) => (
+            <div key={h.kr} className="rounded-2xl bg-gradient-to-br from-fuchsia-50 to-sky-50 p-3 ring-1 ring-fuchsia-100">
+              <div className="text-xl">{h.icon}</div>
+              <p className="font-kr text-xl leading-tight text-slate-900">{h.kr}</p>
+              <p className="text-[11px] font-bold leading-snug text-slate-500">{h.en}</p>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-4 flex flex-wrap items-center gap-1.5">
+          {sections.map((s) => (
+            <span key={s.id} className="rounded-lg bg-slate-100 px-2 py-0.5 font-kr text-sm text-slate-700">
+              {s.label}
+            </span>
+          ))}
+        </div>
+
+        <div className="mt-4 flex flex-wrap items-center gap-3">
+          <span className="rounded-full bg-slate-900 px-5 py-2 text-sm font-extrabold text-white transition group-hover:bg-fuchsia-600">
+            수업 열기 · open the lesson →
+          </span>
+          <span className="text-xs font-bold text-slate-400">
+            유닛 {unit.n} · {unit.kr} · {unit.source}
+          </span>
+        </div>
+      </div>
+    </a>
+  )
+}
+
 export default function HomeApp() {
   const [q, setQ] = useState('')
   const needle = q.trim().toLowerCase()
@@ -131,6 +184,8 @@ export default function HomeApp() {
             <span className="text-sm font-bold text-slate-800">Tap 🔊 anywhere in the course to hear Korean out loud.</span>
           </div>
         </header>
+
+        <FeaturedCard />
 
         <section className="space-y-4">
           <div>

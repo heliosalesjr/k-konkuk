@@ -8,6 +8,7 @@ const HERO_TONES = {
   counters: 'from-emerald-300 via-lime-200 to-amber-300',
   irregulars: 'from-rose-300 via-orange-200 to-amber-300',
   grammar: 'from-amber-300 via-yellow-200 to-rose-300',
+  special: 'from-fuchsia-300 via-violet-200 to-sky-300',
 }
 
 // Shared frame for the five review pages. The navigation, the section list and the

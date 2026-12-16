@@ -16,6 +16,7 @@ export default defineConfig({
         counters: resolve(import.meta.dirname, 'counters.html'),
         irregulars: resolve(import.meta.dirname, 'irregulars.html'),
         grammar: resolve(import.meta.dirname, 'grammar.html'),
+        special: resolve(import.meta.dirname, 'special.html'),
       },
     },
   },

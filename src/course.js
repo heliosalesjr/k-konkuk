@@ -29,6 +29,12 @@ export const UNITS = [
     tone: 'from-emerald-200 to-amber-100', ring: 'ring-emerald-200', dot: 'bg-emerald-400',
     source: '40 verbos · 총복습 2 (8–15과)',
   },
+  {
+    id: 'u4', n: 4, kr: '특별 복습', en: 'Back to the start', icon: '⭐',
+    blurb: 'The class returned to the first chapters: places, position words, verbs, adjectives — present tense only — and the connectors that turn two short sentences into one long one.',
+    tone: 'from-fuchsia-200 to-sky-100', ring: 'ring-fuchsia-200', dot: 'bg-fuchsia-400',
+    source: '1–4과 · 어휘 · 위치 · 쓰기',
+  },
 ]
 
 // Every page, in reading order, with its sections. `label` is what the nav shows.
@@ -123,6 +129,21 @@ export const PAGES = [
       { id: 'drill', label: '🎯 문법 연습' },
     ],
   },
+  {
+    id: 'special', unit: 'u4', href: 'special.html', icon: '⭐',
+    kr: '특별 복습', en: 'Places, verbs, adjectives & connectors',
+    sections: [
+      { id: 'places', label: '🏙️ 장소' },
+      { id: 'location', label: '📍 위치' },
+      { id: 'verbs', label: '🏃 동사' },
+      { id: 'adjectives', label: '🎨 형용사' },
+      { id: 'present', label: '🕒 현재형' },
+      { id: 'particles', label: '🧲 조사' },
+      { id: 'join', label: '🔗 연결' },
+      { id: 'writing', label: '✍️ 쓰기' },
+      { id: 'drill', label: '🎯 연습' },
+    ],
+  },
 ]
 
 // A topic and its ladder. Each stage says what that visit ADDS — so when the same
@@ -135,6 +156,7 @@ export const TOPICS = [
       { page: 'materials', section: 'past', adds: 'the past: -았 / -었 / 했어요' },
       { page: 'verbs', section: 'recipe', adds: 'the future, the contractions, all three rules side by side' },
       { page: 'verbs', section: 'table40', adds: '40 verbs in all three tenses, with example sentences' },
+      { page: 'special', section: 'present', adds: 'back to the start: the three present endings, the contractions and the ㅡ-stems' },
     ],
   },
   {
@@ -152,6 +174,7 @@ export const TOPICS = [
       { page: 'basics', section: 'eunneun', adds: 'the topic particle 은/는' },
       { page: 'counters', section: 'particles', adds: '에 vs 에서, 에게 vs 께, (으)로, (이)랑, 보다, 마다' },
       { page: 'counters', section: 'fixed', adds: 'expressions where the particle is fixed and must be memorised' },
+      { page: 'special', section: 'particles', adds: '에 vs 에서 vs 에도, and 을/를 — practised on the sixteen places' },
     ],
   },
   {
@@ -183,6 +206,7 @@ export const TOPICS = [
     stages: [
       { page: 'materials', section: 'adverbs', adds: '지금, 오늘, 매일, 보통 — when and how often' },
       { page: 'counters', section: 'adverbs', adds: 'the exam ten: 열심히, 푹, 다시, 제일, 아직… each with its clue' },
+      { page: 'special', section: 'present', adds: '매일 · 자주 · 보통 · 가끔 · 혼자, and where they sit in the sentence' },
     ],
   },
   {
@@ -198,6 +222,7 @@ export const TOPICS = [
       { page: 'materials', section: 'present', adds: 'adjectives take the same endings as verbs' },
       { page: 'materials', section: 'past', adds: 'adjectives in the past: 어땠어요?' },
       { page: 'irregulars', section: 'modifier', adds: 'in front of a noun they change shape: 맵다 → 매운 음식' },
+      { page: 'special', section: 'adjectives', adds: 'the everyday list, 어때요?, and 키가 크다 / 배가 고프다' },
     ],
   },
   {
@@ -219,12 +244,21 @@ export const TOPICS = [
     stages: [
       { page: 'exercises', section: 'writing', adds: 'the two 쓰기 texts, sentence by sentence' },
       { page: 'exercises', section: 'practice', adds: 'three more prompts built from the same toolbox' },
+      { page: 'special', section: 'writing', adds: 'the three model texts taken apart sentence by sentence' },
     ],
   },
   {
     id: 'connectors', icon: '🔗', kr: '연결어미', en: 'Joining sentences',
     stages: [
       { page: 'grammar', section: 'connectors', adds: '-아서 vs -(으)니까, -(으)면, -거나, -(으)러' },
+      { page: 'special', section: 'join', adds: '-고 for two verbs or two adjectives, 그리고/그런데 for two sentences, 하고 for two nouns' },
+    ],
+  },
+  {
+    id: 'place', icon: '🏙️', kr: '장소와 위치', en: 'Places & location',
+    stages: [
+      { page: 'special', section: 'places', adds: 'the sixteen places, and 어디예요? vs 어디에 있어요?' },
+      { page: 'special', section: 'location', adds: '위 아래 앞 뒤 옆 안 밖 — and the frame A이/가 B 위에 있어요' },
     ],
   },
   {
@@ -236,6 +270,21 @@ export const TOPICS = [
     ],
   },
 ]
+
+// The newest class. The home page puts this one above everything else, because the
+// page you want 90% of the time is the one you have just been taught.
+export const FEATURED = {
+  page: 'special',
+  kicker: '이번 수업 · the class you just had',
+  blurb:
+    'We went back to the beginning of the book. Everything is present tense — and the part to memorise is how to join two verbs or two adjectives into one sentence.',
+  highlights: [
+    { icon: '🏙️', kr: '장소 · 위치', en: '16 places + 위 아래 앞 뒤 옆 안 밖' },
+    { icon: '🔗', kr: '-고 · 그리고 · 하고', en: 'joining verbs, adjectives, nouns, sentences' },
+    { icon: '🕒', kr: '현재형만', en: 'present tense only — the three endings' },
+    { icon: '✍️', kr: '쓰기 모범 글', en: 'the three model texts, taken apart' },
+  ],
+}
 
 /* ───────────────────────── lookups ───────────────────────── */
 
